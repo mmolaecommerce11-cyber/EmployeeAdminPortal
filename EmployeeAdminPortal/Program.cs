@@ -1,3 +1,5 @@
+using EmployeeAdminPortal.Data;
+using Microsoft.EntityFrameworkCore;
 namespace EmployeeAdminPortal
 {
     public class Program
@@ -9,10 +11,22 @@ namespace EmployeeAdminPortal
             // Add services to the container.
 
             builder.Services.AddControllers();
+            //Swagger
+            builder.Services.AddEndpointsApiExplorer();
+            builder.Services.AddSwaggerGen(); // This now works with the using above
+
+             builder.Services.AddDbContext<ApplicationDbContext>(options =>
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
+
+            if (app.Environment.IsDevelopment())
+            {
+                app.UseSwagger();
+                app.UseSwaggerUI();
+            }
 
             app.UseHttpsRedirection();
 
