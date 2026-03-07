@@ -17,21 +17,21 @@ namespace EmployeeAdminPortal.Controllers
         }
         [HttpGet]
         [Route("{id:guid}")]
-        public IActionResult GetEmployeeById(Guid id) 
+        public IActionResult GetEmployeeById(Guid id)
         {
             var employee = dbContext.Employees.Find(id);
             if (employee is null)
-            { 
-            return NotFound();
+            {
+                return NotFound();
             }
             return Ok(employee);
             {
-                
+
             }
         }
 
         [HttpGet]
-        public IActionResult GetAllEmployees() 
+        public IActionResult GetAllEmployees()
         {
             var allEmployees = dbContext.Employees.ToList();
             return Ok(allEmployees);
@@ -39,7 +39,7 @@ namespace EmployeeAdminPortal.Controllers
         }
         [HttpPost]
 
-    public IActionResult CreateNewEmployee(AddEmployeeDto addEmployeeDto)
+        public IActionResult CreateNewEmployee(AddEmployeeDto addEmployeeDto)
         {
             var employeeEntity = new Employee()
             {
@@ -55,11 +55,35 @@ namespace EmployeeAdminPortal.Controllers
             return Ok(employeeEntity);
         }
         [HttpPut]
-        [Route("{id:guide}")]
-        public IActionResult UpdateEmployeeById(Guid id, )
-        { 
-        
+        [Route("{id:guid}")]
+        public IActionResult UpdateEmployee(Guid id, UpdateEmployeeDto updateEmployeeDto)
+        {
+            var employee = dbContext.Employees.Find(id);
+            if (employee is null)
+            {
+                return NotFound();
+            }
+                    employee.Name = updateEmployeeDto.Name;
+                    employee.Email = updateEmployeeDto.Email;
+                    employee.Phone = updateEmployeeDto.Phone;
+                    employee.Salary = updateEmployeeDto.Salary;
+
+                    dbContext.SaveChanges();
+                    return Ok(employee);
         }
 
+        [HttpDelete]
+        [Route("{id:guid}")]
+        public IActionResult RemoveEmployee(Guid id, RemoveEmployeeDto removeEmployeeDto)
+        {
+            var employee = dbContext.Employees.Find(id);
+            if (employee is null)
+            {
+                return NotFound();
+            }
+            dbContext.Employees.Remove(employee);
+                        dbContext.SaveChanges();
+            return Ok(employee);
+        }
     }
 }
